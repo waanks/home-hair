@@ -254,6 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const payload = {
                 service: servicesJoined,
                 duration: info.totalDuration,
+                totalPrice: info.totalPrice,
                 date: dateInput.value,
                 time: timeInput.value,
                 name: document.getElementById('booking-name').value.trim(),

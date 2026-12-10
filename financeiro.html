@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro — Home Hair</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --wine: #5c0a0a;
+      --wine-dark: #381814;
+      --gold: #c59b4b;
+      --cream: #fdf7ef;
+      --card-bg: #ffffff;
+      --green: #1e7e34;
+      --red: #b02a37;
+      --gray: #6c757d;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--wine-dark);
+    }
+
+    /* TELA DE LOGIN */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 36px 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(92, 10, 10, 0.12);
+    }
+
+    .login-card h1 {
+      color: var(--wine);
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .login-card p {
+      color: #6b4c47;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid #d9c3b0;
+      border-radius: 12px;
+      font-size: 16px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .login-card input:focus { border-color: var(--gold); }
+
+    .btn-primary {
+      background: var(--wine);
+      color: #fff;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover { background: #7a1212; }
+
+    /* PAINEL PRINCIPAL */
+    #dashboard-screen { display: none; padding-bottom: 50px; }
+
+    header {
+      background: var(--wine);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header h2 { margin: 0; font-size: 20px; }
+    header span { font-size: 13px; color: #f3dfb9; }
+
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #2b120e;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.45);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    /* FILTROS */
+    .filters-bar {
+      background: #fff;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #ead8c5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .filters-bar input, .filters-bar select {
+      padding: 10px 14px;
+      border: 1.5px solid #e0cbb8;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .filters-bar input { flex: 1; min-width: 200px; }
+
+    /* CARDS DE MÉTRICAS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #ead8c5;
+      box-shadow: 0 4px 14px rgba(92, 10, 10, 0.05);
+    }
+
+    .kpi-card .label {
+      font-size: 13px;
+      color: #7a5c57;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .kpi-card .value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--wine);
+    }
+
+    .kpi-card.highlight { border-left: 5px solid var(--green); }
+    .kpi-card.highlight .value { color: var(--green); }
+
+    .kpi-sub { font-size: 12px; color: #7a5c57; margin-top: 6px; }
+
+    /* ABAS */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+      color: var(--wine);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+    }
+
+    /* TABELAS */
+    .table-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #ead8c5;
+      overflow-x: auto;
+      box-shadow: 0 4px 14px rgba(92, 10, 10, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #f2e6da;
+      font-size: 14px;
+    }
+
+    th {
+      background: #faf0e4;
+      color: var(--wine);
+      font-weight: 700;
+    }
+
+    tr:hover { background: #fffaf4; }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .badge-confirmado { background: #fff3cd; color: #856404; }
+    .badge-concluido { background: #d4edda; color: #155724; }
+    .badge-cancelado { background: #f8d7da; color: #721c24; }
+
+    .diff-plus { color: var(--green); font-size: 12px; font-weight: 600; }
+    .diff-minus { color: var(--red); font-size: 12px; font-weight: 600; }
+
+    .btn-edit {
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      color: var(--wine);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-edit:hover { background: var(--gold); color: #fff; }
+
+    /* MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      border: 2px solid var(--gold);
+    }
+
+    .modal h3 { margin-top: 0; color: var(--wine); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #553833;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #dec8b4;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .readonly-box {
+      background: #faf3eb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #634641;
+      border: 1px dashed #d6bc9c;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-cancel {
+      background: #eee;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1><i class="fas fa-crown" style="color:var(--gold)"></i> Home Hair</h1>
+      <p>Área Restrita — Controle Financeiro e Clientes</p>
+      <input type="password" id="password-input" placeholder="Digite sua senha de acesso" onkeypress="if(event.key==='Enter') login()">
+      <button class="btn-primary" id="btn-login" onclick="login()">Entrar no Painel</button>
+      <p id="login-error" style="color:var(--red);font-size:13px;margin-top:12px;display:none;"></p>
+    </div>
+  </div>
+
+  <!-- PAINEL FINANCEIRO -->
+  <div id="dashboard-screen">
+    <header>
+      <div>
+        <h2><i class="fas fa-chart-line" style="color:var(--gold)"></i> Gestão Financeira — Home Hair</h2>
+        <span>Controle de ganhos reais, ajustes de atendimento e histórico por cliente</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-gold" onclick="openManualModal()"><i class="fas fa-plus"></i> Novo Lançamento</button>
+        <button class="btn-outline-light" onclick="loadData()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+        <button class="btn-outline-light" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- FILTROS -->
+      <div class="filters-bar">
+        <input type="text" id="filter-search" placeholder="Buscar por nome da cliente ou serviço..." oninput="renderAll()">
+        <select id="filter-month" onchange="renderAll()">
+          <option value="ALL">Todos os meses</option>
+        </select>
+        <select id="filter-status" onchange="renderAll()">
+          <option value="ALL">Todos os status</option>
+          <option value="Confirmado">Confirmado (Aguardando)</option>
+          <option value="Concluído">Concluído (Pago)</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+
+      <!-- CARDS DE RESUMO -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="label"><span>Faturamento Final (Realizado)</span> <i class="fas fa-wallet"></i></div>
+          <div class="value" id="kpi-final">R$ 0,00</div>
+          <div class="kpi-sub" id="kpi-count">0 atendimentos válidos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label"><span>Valor Original Agendado</span> <i class="far fa-calendar-check"></i></div>
+          <div class="value" id="kpi-original">R$ 0,00</div>
+          <div class="kpi-sub">Base inicial dos agendamentos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label"><span>Saldo de Ajustes na Hora</span> <i class="fas fa-exchange-alt"></i></div>
+          <div class="value" id="kpi-diff">R$ 0,00</div>
+          <div class="kpi-sub">Acréscimos ou reduções pós-avaliação</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label"><span>Ticket Médio por Atendimento</span> <i class="fas fa-user-check"></i></div>
+          <div class="value" id="kpi-ticket">R$ 0,00</div>
+          <div class="kpi-sub">Média por cliente atendida</div>
+        </div>
+      </div>
+
+      <!-- ABAS -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-btn-records" onclick="switchTab('records')">
+          <i class="fas fa-list"></i> Atendimentos e Valores
+        </button>
+        <button class="tab-btn" id="tab-btn-clients" onclick="switchTab('clients')">
+          <i class="fas fa-users"></i> Total Gasto por Cliente
+        </button>
+      </div>
+
+      <!-- TABELA 1: ATENDIMENTOS -->
+      <div id="tab-records" class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Cliente</th>
+              <th>Serviços (Agendado vs. Realizado)</th>
+              <th>Valor Original</th>
+              <th>Valor Final</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- TABELA 2: RANKING POR CLIENTE -->
+      <div id="tab-clients" class="table-card" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>WhatsApp</th>
+              <th>Qtd. Atendimentos</th>
+              <th>Última Visita</th>
+              <th>Total Já Gasto</th>
+            </tr>
+          </thead>
+          <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR ATENDIMENTO -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal">
+      <h3>Ajustar Atendimento</h3>
+      <input type="hidden" id="edit-row">
+      <div class="form-group">
+        <label>Dados Originais do Agendamento (Base Fixa)</label>
+        <div class="readonly-box" id="edit-original-info"></div>
+      </div>
+      <div class="form-group">
+        <label>Serviços Efetivamente Realizados</label>
+        <input type="text" id="edit-services">
+      </div>
+      <div class="form-group">
+        <label>Valor Final Cobrado (R$)</label>
+        <input type="number" step="0.01" id="edit-price">
+      </div>
+      <div class="form-group">
+        <label>Status do Atendimento</label>
+        <select id="edit-status">
+          <option value="Confirmado">Confirmado (Agendado)</option>
+          <option value="Concluído">Concluído (Finalizado e Pago)</option>
+          <option value="Cancelado">Cancelado (Não contabilizar)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Observações (Ex: adicionou produto / reduziu procedimento)</label>
+        <textarea id="edit-notes" rows="2" placeholder="Opcional..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('edit-modal')">Cancelar</button>
+        <button class="btn-primary" style="width:auto;" id="btn-save-edit" onclick="saveEdit()">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NOVO LANÇAMENTO AVULSO -->
+  <div class="modal-backdrop" id="manual-modal">
+    <div class="modal">
+      <h3>Novo Lançamento Manual</h3>
+      <div class="form-group">
+        <label>Nome da Cliente</label>
+        <input type="text" id="man-client" placeholder="Ex: Maria Silva">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp (opcional)</label>
+        <input type="text" id="man-phone" placeholder="Ex: 83999999999">
+      </div>
+      <div class="form-group">
+        <label>Data (DD/MM/AAAA)</label>
+        <input type="text" id="man-date">
+      </div>
+      <div class="form-group">
+        <label>Serviços Realizados</label>
+        <input type="text" id="man-services" placeholder="Ex: Escova + Hidratação">
+      </div>
+      <div class="form-group">
+        <label>Valor Cobrado (R$)</label>
+        <input type="number" step="0.01" id="man-price" placeholder="100.00">
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <input type="text" id="man-notes" placeholder="Ex: Atendimento encaixe">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('manual-modal')">Cancelar</button>
+        <button class="btn-primary" style="width:auto;" id="btn-save-manual" onclick="saveManual()">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_Ur1D8DmY3jFgCpc5lVbQbmXWRIIIJ2Lgzk1cp04RTvMajWk348VDfgQAYy5BloEc/exec';
+    let currentPassword = sessionStorage.getItem('hh_admin_pass') || '';
+    let allRecords = [];
+
+    if (currentPassword) {
+      login(true);
+    }
+
+    async function login(isAuto = false) {
+      const passInput = document.getElementById('password-input');
+      const pass = isAuto ? currentPassword : passInput.value.trim();
+      const errBox = document.getElementById('login-error');
+      const btn = document.getElementById('btn-login');
+
+      if (!pass) return;
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+      errBox.style.display = 'none';
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getFinance&password=${encodeURIComponent(pass)}`);
+        const data = await res.json();
+
+        if (data.status === 'ok') {
+          currentPassword = pass;
+          sessionStorage.setItem('hh_admin_pass', pass);
+          allRecords = data.records || [];
+          document.getElementById('login-screen').style.display = 'none';
+          document.getElementById('dashboard-screen').style.display = 'block';
+          populateMonthFilter();
+          renderAll();
+        } else {
+          sessionStorage.removeItem('hh_admin_pass');
+          errBox.textContent = data.message || 'Senha incorreta.';
+          errBox.style.display = 'block';
+        }
+      } catch (e) {
+        errBox.textContent = 'Erro ao conectar com a planilha.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar no Painel';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('hh_admin_pass');
+      currentPassword = '';
+      location.reload();
+    }
+
+    async function loadData() {
+      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getFinance&password=${encodeURIComponent(currentPassword)}`);
+      const data = await res.json();
+      if (data.status === 'ok') {
+        allRecords = data.records || [];
+        populateMonthFilter();
+        renderAll();
+      }
+    }
+
+    function populateMonthFilter() {
+      const select = document.getElementById('filter-month');
+      const currentVal = select.value;
+      const months = new Set();
+
+      allRecords.forEach(r => {
+        const parts = r.date.split('/');
+        if (parts.length === 3) {
+          months.add(`${parts[1]}/${parts[2]}`);
+        }
+      });
+
+      select.innerHTML = '<option value="ALL">Todos os meses</option>';
+      Array.from(months).forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = `Mês ${m}`;
+        select.appendChild(opt);
+      });
+      if (Array.from(months).includes(currentVal)) select.value = currentVal;
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderAll() {
+      const search = document.getElementById('filter-search').value.toLowerCase();
+      const monthFilter = document.getElementById('filter-month').value;
+      const statusFilter = document.getElementById('filter-status').value;
+
+      const filtered = allRecords.filter(r => {
+        const matchSearch = r.client.toLowerCase().includes(search) ||
+                            r.servicesOriginal.toLowerCase().includes(search) ||
+                            r.servicesFinal.toLowerCase().includes(search);
+        const parts = r.date.split('/');
+        const rMonth = parts.length === 3 ? `${parts[1]}/${parts[2]}` : '';
+        const matchMonth = monthFilter === 'ALL' || rMonth === monthFilter;
+        const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+        return matchSearch && matchMonth && matchStatus;
+      });
+
+      // KPIs (desconsidera cancelados na soma)
+      let sumOriginal = 0;
+      let sumFinal = 0;
+      let validCount = 0;
+
+      filtered.forEach(r => {
+        if (r.status !== 'Cancelado') {
+          sumOriginal += r.priceOriginal;
+          sumFinal += r.priceFinal;
+          validCount++;
+        }
+      });
+
+      const diff = sumFinal - sumOriginal;
+      const ticket = validCount > 0 ? sumFinal / validCount : 0;
+
+      document.getElementById('kpi-final').textContent = formatBRL(sumFinal);
+      document.getElementById('kpi-original').textContent = formatBRL(sumOriginal);
+      document.getElementById('kpi-diff').textContent = (diff >= 0 ? '+' : '') + formatBRL(diff);
+      document.getElementById('kpi-diff').style.color = diff >= 0 ? 'var(--green)' : 'var(--red)';
+      document.getElementById('kpi-ticket').textContent = formatBRL(ticket);
+      document.getElementById('kpi-count').textContent = `${validCount} atendimento(s) contabilizado(s)`;
+
+      // Tabela de Atendimentos
+      const tbody = document.getElementById('records-tbody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum atendimento encontrado para este filtro.</td></tr>';
+      } else {
+        filtered.forEach(r => {
+          const itemDiff = r.priceFinal - r.priceOriginal;
+          let diffHtml = '';
+          if (itemDiff > 0.009) diffHtml = `<div class="diff-plus">+${formatBRL(itemDiff)} (acréscimo)</div>`;
+          if (itemDiff < -0.009) diffHtml = `<div class="diff-minus">${formatBRL(itemDiff)} (redução)</div>`;
+
+          const changedServices = r.servicesFinal !== r.servicesOriginal
+            ? `<div style="font-size:12px;color:#7a5c57;text-decoration:line-through;">Agendado: ${r.servicesOriginal}</div><strong>Realizado: ${r.servicesFinal}</strong>`
+            : `<strong>${r.servicesFinal}</strong>`;
+
+          const notesHtml = r.notes ? `<div style="font-size:12px;color:#6c757d;margin-top:3px;"><i class="far fa-comment-dots"></i> ${r.notes}</div>` : '';
+
+          const badgeClass = r.status === 'Concluído' ? 'badge-concluido' : (r.status === 'Cancelado' ? 'badge-cancelado' : 'badge-confirmado');
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${r.date}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.time}</span></td>
+            <td><strong>${r.client}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.phone}</span></td>
+            <td>${changedServices}${notesHtml}</td>
+            <td>${formatBRL(r.priceOriginal)}</td>
+            <td><strong>${formatBRL(r.priceFinal)}</strong>${diffHtml}</td>
+            <td><span class="badge ${badgeClass}">${r.status}</span></td>
+            <td><button class="btn-edit" onclick='openEditModal(${JSON.stringify(r)})'><i class="fas fa-pen"></i> Ajustar</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderClientsRanking(filtered);
+    }
+
+    function renderClientsRanking(recordsList) {
+      const map = {};
+      recordsList.forEach(r => {
+        if (r.status === 'Cancelado') return;
+        const key = r.client.trim().toLowerCase();
+        if (!map[key]) {
+          map[key] = {
+            name: r.client.trim(),
+            phone: r.phone,
+            count: 0,
+            total: 0,
+            lastDate: r.date
+          };
+        }
+        map[key].count++;
+        map[key].total += r.priceFinal;
+      });
+
+      const clients = Object.values(map).sort((a, b) => b.total - a.total);
+      const tbody = document.getElementById('clients-tbody');
+      tbody.innerHTML = '';
+
+      if (clients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum dado de cliente disponível.</td></tr>';
+        return;
+      }
+
+      clients.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.name}</strong></td>
+          <td>${c.phone || '-'}</td>
+          <td>${c.count}x</td>
+          <td>${c.lastDate}</td>
+          <td><strong style="color:var(--green);font-size:15px;">${formatBRL(c.total)}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-records').style.display = tab === 'records' ? 'block' : 'none';
+      document.getElementById('tab-clients').style.display = tab === 'clients' ? 'block' : 'none';
+      document.getElementById('tab-btn-records').classList.toggle('active', tab === 'records');
+      document.getElementById('tab-btn-clients').classList.toggle('active', tab === 'clients');
+    }
+
+    function openEditModal(record) {
+      document.getElementById('edit-row').value = record.rowNumber;
+      document.getElementById('edit-original-info').innerHTML =
+        `<strong>Cliente:</strong> ${record.client} (${record.date})<br>` +
+        `<strong>Serviços Agendados:</strong> ${record.servicesOriginal}<br>` +
+        `<strong>Valor Original:</strong> ${formatBRL(record.priceOriginal)}`;
+      document.getElementById('edit-services').value = record.servicesFinal;
+      document.getElementById('edit-price').value = record.priceFinal;
+      document.getElementById('edit-status').value = record.status;
+      document.getElementById('edit-notes').value = record.notes;
+      document.getElementById('edit-modal').style.display = 'flex';
+    }
+
+    function openManualModal() {
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yy = today.getFullYear();
+      document.getElementById('man-date').value = `${dd}/${mm}/${yy}`;
+      document.getElementById('man-client').value = '';
+      document.getElementById('man-phone').value = '';
+      document.getElementById('man-services').value = '';
+      document.getElementById('man-price').value = '';
+      document.getElementById('man-notes').value = '';
+      document.getElementById('manual-modal').style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    async function saveEdit() {
+      const btn = document.getElementById('btn-save-edit');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const payload = {
+        action: 'updateFinance',
+        password: currentPassword,
+        rowNumber: document.getElementById('edit-row').value,
+        servicesFinal: document.getElementById('edit-services').value.trim(),
+        priceFinal: document.getElementById('edit-price').value,
+        status: document.getElementById('edit-status').value,
+        notes: document.getElementById('edit-notes').value.trim()
+      };
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          closeModal('edit-modal');
+          await loadData();
+        } else {
+          alert('Erro ao salvar: ' + data.message);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Salvar Alterações';
+      }
+    }
+
+    async function saveManual() {
+      const client = document.getElementById('man-client').value.trim();
+      const services = document.getElementById('man-services').value.trim();
+      const price = document.getElementById('man-price').value;
+
+      if (!client || !services || !price) {
+        alert('Preencha pelo menos Cliente, Serviços e Valor.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-manual');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const payload = {
+        action: 'addManualFinance',
+        password: currentPassword,
+        client: client,
+        phone: document.getElementById('man-phone').value.trim(),
+        date: document.getElementById('man-date').value.trim(),
+        servicesFinal: services,
+        priceOriginal: price,
+        priceFinal: price,
+        status: 'Concluído',
+        notes: document.getElementById('man-notes').value.trim()
+      };
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          closeModal('manual-modal');
+          await loadData();
+        } else {
+          alert('Erro ao adicionar: ' + data.message);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Adicionar';
+      }
+    }
+  </script>
+</body>
+</html>
