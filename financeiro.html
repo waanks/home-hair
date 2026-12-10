@@ -14,7 +14,7 @@
       --card-bg: #ffffff;
       --green: #1e7e34;
       --red: #b02a37;
-      --gray: #6c757d;
+      --amber: #b8860b;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
@@ -45,17 +45,8 @@
       box-shadow: 0 12px 32px rgba(92, 10, 10, 0.12);
     }
 
-    .login-card h1 {
-      color: var(--wine);
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-
-    .login-card p {
-      color: #6b4c47;
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
+    .login-card h1 { color: var(--wine); margin: 0 0 8px; font-size: 24px; }
+    .login-card p { color: #6b4c47; font-size: 14px; margin-bottom: 24px; }
 
     .login-card input {
       width: 100%;
@@ -152,7 +143,7 @@
       background: #fff;
     }
 
-    .filters-bar input { flex: 1; min-width: 200px; }
+    .filters-bar input { flex: 1; min-width: 220px; }
 
     /* CARDS DE MÉTRICAS */
     .kpi-grid {
@@ -187,11 +178,15 @@
     .kpi-card.highlight { border-left: 5px solid var(--green); }
     .kpi-card.highlight .value { color: var(--green); }
 
+    .kpi-card.pending-card { border-left: 5px solid var(--gold); }
+    .kpi-card.pending-card .value { color: var(--amber); }
+
     .kpi-sub { font-size: 12px; color: #7a5c57; margin-top: 6px; }
 
     /* ABAS */
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -204,12 +199,24 @@
       color: var(--wine);
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .tab-btn.active {
       background: var(--wine);
       color: #fff;
       border-color: var(--wine);
+    }
+
+    .tab-badge {
+      background: var(--gold);
+      color: #2b120e;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     /* TABELAS */
@@ -252,22 +259,50 @@
 
     .badge-confirmado { background: #fff3cd; color: #856404; }
     .badge-concluido { background: #d4edda; color: #155724; }
-    .badge-cancelado { background: #f8d7da; color: #721c24; }
 
     .diff-plus { color: var(--green); font-size: 12px; font-weight: 600; }
     .diff-minus { color: var(--red); font-size: 12px; font-weight: 600; }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-conclude {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-conclude:hover { background: #166328; }
+
+    .btn-reject {
+      background: #fff;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-reject:hover { background: var(--red); color: #fff; }
 
     .btn-edit {
       background: var(--cream);
       border: 1px solid var(--gold);
       color: var(--wine);
-      padding: 6px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
     }
-
     .btn-edit:hover { background: var(--gold); color: #fff; }
 
     /* MODAL */
@@ -354,7 +389,7 @@
     <header>
       <div>
         <h2><i class="fas fa-chart-line" style="color:var(--gold)"></i> Gestão Financeira — Home Hair</h2>
-        <span>Controle de ganhos reais, ajustes de atendimento e histórico por cliente</span>
+        <span>Separação real entre previsão de agendamentos e caixa concluído</span>
       </div>
       <div class="header-actions">
         <button class="btn-gold" onclick="openManualModal()"><i class="fas fa-plus"></i> Novo Lançamento</button>
@@ -370,50 +405,63 @@
         <select id="filter-month" onchange="renderAll()">
           <option value="ALL">Todos os meses</option>
         </select>
-        <select id="filter-status" onchange="renderAll()">
-          <option value="ALL">Todos os status</option>
-          <option value="Confirmado">Confirmado (Aguardando)</option>
-          <option value="Concluído">Concluído (Pago)</option>
-          <option value="Cancelado">Cancelado</option>
-        </select>
       </div>
 
       <!-- CARDS DE RESUMO -->
       <div class="kpi-grid">
         <div class="kpi-card highlight">
-          <div class="label"><span>Faturamento Final (Realizado)</span> <i class="fas fa-wallet"></i></div>
+          <div class="label"><span>Faturamento Final (Concluído)</span> <i class="fas fa-check-circle"></i></div>
           <div class="value" id="kpi-final">R$ 0,00</div>
-          <div class="kpi-sub" id="kpi-count">0 atendimentos válidos</div>
+          <div class="kpi-sub" id="kpi-concluded-count">0 atendimentos concluídos</div>
+        </div>
+        <div class="kpi-card pending-card">
+          <div class="label"><span>Valor Original Agendado (A Receber)</span> <i class="far fa-clock"></i></div>
+          <div class="value" id="kpi-pending">R$ 0,00</div>
+          <div class="kpi-sub" id="kpi-pending-count">0 agendamentos aguardando conclusão</div>
         </div>
         <div class="kpi-card">
-          <div class="label"><span>Valor Original Agendado</span> <i class="far fa-calendar-check"></i></div>
-          <div class="value" id="kpi-original">R$ 0,00</div>
-          <div class="kpi-sub">Base inicial dos agendamentos</div>
-        </div>
-        <div class="kpi-card">
-          <div class="label"><span>Saldo de Ajustes na Hora</span> <i class="fas fa-exchange-alt"></i></div>
+          <div class="label"><span>Saldo de Ajustes (Concluídos)</span> <i class="fas fa-exchange-alt"></i></div>
           <div class="value" id="kpi-diff">R$ 0,00</div>
           <div class="kpi-sub">Acréscimos ou reduções pós-avaliação</div>
         </div>
         <div class="kpi-card">
-          <div class="label"><span>Ticket Médio por Atendimento</span> <i class="fas fa-user-check"></i></div>
+          <div class="label"><span>Ticket Médio Realizado</span> <i class="fas fa-user-check"></i></div>
           <div class="value" id="kpi-ticket">R$ 0,00</div>
-          <div class="kpi-sub">Média por cliente atendida</div>
+          <div class="kpi-sub">Média dos atendimentos concluídos</div>
         </div>
       </div>
 
       <!-- ABAS -->
       <div class="tabs">
-        <button class="tab-btn active" id="tab-btn-records" onclick="switchTab('records')">
-          <i class="fas fa-list"></i> Atendimentos e Valores
+        <button class="tab-btn active" id="tab-btn-pending" onclick="switchTab('pending')">
+          <i class="far fa-clock"></i> Aguardando Conclusão <span class="tab-badge" id="badge-pending-count">0</span>
+        </button>
+        <button class="tab-btn" id="tab-btn-concluded" onclick="switchTab('concluded')">
+          <i class="fas fa-check-double"></i> Concluídos (Caixa Real)
         </button>
         <button class="tab-btn" id="tab-btn-clients" onclick="switchTab('clients')">
           <i class="fas fa-users"></i> Total Gasto por Cliente
         </button>
       </div>
 
-      <!-- TABELA 1: ATENDIMENTOS -->
-      <div id="tab-records" class="table-card">
+      <!-- ABA 1: AGUARDANDO CONCLUSÃO (CONFIRMADOS) -->
+      <div id="tab-pending" class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Cliente</th>
+              <th>Serviços Agendados</th>
+              <th>Valor Previsto</th>
+              <th>Ações Rápidas</th>
+            </tr>
+          </thead>
+          <tbody id="pending-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- ABA 2: CONCLUÍDOS (CAIXA REAL) -->
+      <div id="tab-concluded" class="table-card" style="display:none;">
         <table>
           <thead>
             <tr>
@@ -422,24 +470,23 @@
               <th>Serviços (Agendado vs. Realizado)</th>
               <th>Valor Original</th>
               <th>Valor Final</th>
-              <th>Status</th>
               <th>Ação</th>
             </tr>
           </thead>
-          <tbody id="records-tbody"></tbody>
+          <tbody id="concluded-tbody"></tbody>
         </table>
       </div>
 
-      <!-- TABELA 2: RANKING POR CLIENTE -->
+      <!-- ABA 3: RANKING POR CLIENTE -->
       <div id="tab-clients" class="table-card" style="display:none;">
         <table>
           <thead>
             <tr>
               <th>Cliente</th>
               <th>WhatsApp</th>
-              <th>Qtd. Atendimentos</th>
+              <th>Atendimentos Concluídos</th>
               <th>Última Visita</th>
-              <th>Total Já Gasto</th>
+              <th>Total Já Pago</th>
             </tr>
           </thead>
           <tbody id="clients-tbody"></tbody>
@@ -448,10 +495,10 @@
     </div>
   </div>
 
-  <!-- MODAL EDITAR ATENDIMENTO -->
+  <!-- MODAL CONCLUIR / AJUSTAR ATENDIMENTO -->
   <div class="modal-backdrop" id="edit-modal">
     <div class="modal">
-      <h3>Ajustar Atendimento</h3>
+      <h3 id="modal-title">Concluir / Ajustar Atendimento</h3>
       <input type="hidden" id="edit-row">
       <div class="form-group">
         <label>Dados Originais do Agendamento (Base Fixa)</label>
@@ -466,11 +513,10 @@
         <input type="number" step="0.01" id="edit-price">
       </div>
       <div class="form-group">
-        <label>Status do Atendimento</label>
+        <label>Status</label>
         <select id="edit-status">
-          <option value="Confirmado">Confirmado (Agendado)</option>
-          <option value="Concluído">Concluído (Finalizado e Pago)</option>
-          <option value="Cancelado">Cancelado (Não contabilizar)</option>
+          <option value="Concluído">Concluído (Contabilizar no Faturamento)</option>
+          <option value="Confirmado">Confirmado (Manter Aguardando)</option>
         </select>
       </div>
       <div class="form-group">
@@ -479,7 +525,7 @@
       </div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal('edit-modal')">Cancelar</button>
-        <button class="btn-primary" style="width:auto;" id="btn-save-edit" onclick="saveEdit()">Salvar Alterações</button>
+        <button class="btn-primary" style="width:auto;" id="btn-save-edit" onclick="saveEdit()">Confirmar e Salvar</button>
       </div>
     </div>
   </div>
@@ -610,7 +656,6 @@
     function renderAll() {
       const search = document.getElementById('filter-search').value.toLowerCase();
       const monthFilter = document.getElementById('filter-month').value;
-      const statusFilter = document.getElementById('filter-status').value;
 
       const filtered = allRecords.filter(r => {
         const matchSearch = r.client.toLowerCase().includes(search) ||
@@ -619,41 +664,74 @@
         const parts = r.date.split('/');
         const rMonth = parts.length === 3 ? `${parts[1]}/${parts[2]}` : '';
         const matchMonth = monthFilter === 'ALL' || rMonth === monthFilter;
-        const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
-        return matchSearch && matchMonth && matchStatus;
+        return matchSearch && matchMonth;
       });
 
-      // KPIs (desconsidera cancelados na soma)
-      let sumOriginal = 0;
-      let sumFinal = 0;
-      let validCount = 0;
+      const pendingList = filtered.filter(r => r.status === 'Confirmado');
+      const concludedList = filtered.filter(r => r.status === 'Concluído');
 
-      filtered.forEach(r => {
-        if (r.status !== 'Cancelado') {
-          sumOriginal += r.priceOriginal;
-          sumFinal += r.priceFinal;
-          validCount++;
-        }
+      // Soma APENAS dos pendentes (Valor Original Agendado a receber)
+      let sumPendingOriginal = 0;
+      pendingList.forEach(r => {
+        sumPendingOriginal += r.priceOriginal;
       });
 
-      const diff = sumFinal - sumOriginal;
-      const ticket = validCount > 0 ? sumFinal / validCount : 0;
+      // Soma APENAS dos concluídos (Faturamento Final Realizado)
+      let sumConcludedFinal = 0;
+      let sumConcludedOriginal = 0;
+      concludedList.forEach(r => {
+        sumConcludedFinal += r.priceFinal;
+        sumConcludedOriginal += r.priceOriginal;
+      });
 
-      document.getElementById('kpi-final').textContent = formatBRL(sumFinal);
-      document.getElementById('kpi-original').textContent = formatBRL(sumOriginal);
+      const diff = sumConcludedFinal - sumConcludedOriginal;
+      const ticket = concludedList.length > 0 ? sumConcludedFinal / concludedList.length : 0;
+
+      document.getElementById('kpi-final').textContent = formatBRL(sumConcludedFinal);
+      document.getElementById('kpi-concluded-count').textContent = `${concludedList.length} atendimento(s) concluído(s)`;
+
+      document.getElementById('kpi-pending').textContent = formatBRL(sumPendingOriginal);
+      document.getElementById('kpi-pending-count').textContent = `${pendingList.length} agendamento(s) a realizar`;
+
       document.getElementById('kpi-diff').textContent = (diff >= 0 ? '+' : '') + formatBRL(diff);
       document.getElementById('kpi-diff').style.color = diff >= 0 ? 'var(--green)' : 'var(--red)';
       document.getElementById('kpi-ticket').textContent = formatBRL(ticket);
-      document.getElementById('kpi-count').textContent = `${validCount} atendimento(s) contabilizado(s)`;
+      document.getElementById('badge-pending-count').textContent = pendingList.length;
 
-      // Tabela de Atendimentos
-      const tbody = document.getElementById('records-tbody');
-      tbody.innerHTML = '';
+      // Renderiza Aba 1: Aguardando Conclusão
+      const pendingTbody = document.getElementById('pending-tbody');
+      pendingTbody.innerHTML = '';
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum atendimento encontrado para este filtro.</td></tr>';
+      if (pendingList.length === 0) {
+        pendingTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum agendamento pendente de conclusão.</td></tr>';
       } else {
-        filtered.forEach(r => {
+        pendingList.forEach(r => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${r.date}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.time}</span></td>
+            <td><strong>${r.client}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.phone}</span></td>
+            <td><strong>${r.servicesOriginal}</strong></td>
+            <td><strong style="color:var(--amber);">${formatBRL(r.priceOriginal)}</strong></td>
+            <td>
+              <div class="action-group">
+                <button class="btn-conclude" onclick='quickConclude(${JSON.stringify(r)})'><i class="fas fa-check"></i> Concluir</button>
+                <button class="btn-edit" onclick='openEditModal(${JSON.stringify(r)}, true)'><i class="fas fa-pen"></i> Concluir c/ Ajuste</button>
+                <button class="btn-reject" onclick='rejectRecord(${JSON.stringify(r)})'><i class="fas fa-trash-alt"></i> Recusar</button>
+              </div>
+            </td>
+          `;
+          pendingTbody.appendChild(tr);
+        });
+      }
+
+      // Renderiza Aba 2: Concluídos (Caixa Real)
+      const concludedTbody = document.getElementById('concluded-tbody');
+      concludedTbody.innerHTML = '';
+
+      if (concludedList.length === 0) {
+        concludedTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum atendimento concluído neste filtro.</td></tr>';
+      } else {
+        concludedList.forEach(r => {
           const itemDiff = r.priceFinal - r.priceOriginal;
           let diffHtml = '';
           if (itemDiff > 0.009) diffHtml = `<div class="diff-plus">+${formatBRL(itemDiff)} (acréscimo)</div>`;
@@ -665,29 +743,30 @@
 
           const notesHtml = r.notes ? `<div style="font-size:12px;color:#6c757d;margin-top:3px;"><i class="far fa-comment-dots"></i> ${r.notes}</div>` : '';
 
-          const badgeClass = r.status === 'Concluído' ? 'badge-concluido' : (r.status === 'Cancelado' ? 'badge-cancelado' : 'badge-confirmado');
-
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td><strong>${r.date}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.time}</span></td>
             <td><strong>${r.client}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.phone}</span></td>
             <td>${changedServices}${notesHtml}</td>
             <td>${formatBRL(r.priceOriginal)}</td>
-            <td><strong>${formatBRL(r.priceFinal)}</strong>${diffHtml}</td>
-            <td><span class="badge ${badgeClass}">${r.status}</span></td>
-            <td><button class="btn-edit" onclick='openEditModal(${JSON.stringify(r)})'><i class="fas fa-pen"></i> Ajustar</button></td>
+            <td><strong style="color:var(--green);">${formatBRL(r.priceFinal)}</strong>${diffHtml}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn-edit" onclick='openEditModal(${JSON.stringify(r)}, false)'><i class="fas fa-pen"></i> Editar</button>
+                <button class="btn-reject" onclick='rejectRecord(${JSON.stringify(r)})'><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
           `;
-          tbody.appendChild(tr);
+          concludedTbody.appendChild(tr);
         });
       }
 
-      renderClientsRanking(filtered);
+      renderClientsRanking(concludedList);
     }
 
-    function renderClientsRanking(recordsList) {
+    function renderClientsRanking(concludedList) {
       const map = {};
-      recordsList.forEach(r => {
-        if (r.status === 'Cancelado') return;
+      concludedList.forEach(r => {
         const key = r.client.trim().toLowerCase();
         if (!map[key]) {
           map[key] = {
@@ -707,7 +786,7 @@
       tbody.innerHTML = '';
 
       if (clients.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum dado de cliente disponível.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#7a5c57;padding:28px;">Nenhuma cliente com atendimento concluído ainda.</td></tr>';
         return;
       }
 
@@ -725,13 +804,67 @@
     }
 
     function switchTab(tab) {
-      document.getElementById('tab-records').style.display = tab === 'records' ? 'block' : 'none';
+      document.getElementById('tab-pending').style.display = tab === 'pending' ? 'block' : 'none';
+      document.getElementById('tab-concluded').style.display = tab === 'concluded' ? 'block' : 'none';
       document.getElementById('tab-clients').style.display = tab === 'clients' ? 'block' : 'none';
-      document.getElementById('tab-btn-records').classList.toggle('active', tab === 'records');
+
+      document.getElementById('tab-btn-pending').classList.toggle('active', tab === 'pending');
+      document.getElementById('tab-btn-concluded').classList.toggle('active', tab === 'concluded');
       document.getElementById('tab-btn-clients').classList.toggle('active', tab === 'clients');
     }
 
-    function openEditModal(record) {
+    // Concluir direto com 1 clique mantendo o valor original
+    async function quickConclude(record) {
+      if (!confirm(`Confirmar que o atendimento de ${record.client} (${formatBRL(record.priceOriginal)}) foi concluído?`)) return;
+
+      const payload = {
+        action: 'updateFinance',
+        password: currentPassword,
+        rowNumber: record.rowNumber,
+        servicesFinal: record.servicesOriginal,
+        priceFinal: record.priceOriginal,
+        status: 'Concluído',
+        notes: record.notes || ''
+      };
+
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        await loadData();
+      } else {
+        alert('Erro: ' + data.message);
+      }
+    }
+
+    // Recusar / Desistiu -> Exclui da planilha e libera na agenda
+    async function rejectRecord(record) {
+      if (!confirm(`Tem certeza que deseja RECUSAR / EXCLUIR o registro de ${record.client} (${record.date})?\n\nEle será apagado definitivamente da planilha Financeiro Home Hair.`)) return;
+
+      const payload = {
+        action: 'deleteFinance',
+        password: currentPassword,
+        rowNumber: record.rowNumber
+      };
+
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === 'ok') {
+        await loadData();
+      } else {
+        alert('Erro ao excluir: ' + data.message);
+      }
+    }
+
+    function openEditModal(record, forceConclude = false) {
+      document.getElementById('modal-title').textContent = forceConclude ? 'Concluir Atendimento com Ajuste' : 'Editar Atendimento';
       document.getElementById('edit-row').value = record.rowNumber;
       document.getElementById('edit-original-info').innerHTML =
         `<strong>Cliente:</strong> ${record.client} (${record.date})<br>` +
@@ -739,7 +872,7 @@
         `<strong>Valor Original:</strong> ${formatBRL(record.priceOriginal)}`;
       document.getElementById('edit-services').value = record.servicesFinal;
       document.getElementById('edit-price').value = record.priceFinal;
-      document.getElementById('edit-status').value = record.status;
+      document.getElementById('edit-status').value = forceConclude ? 'Concluído' : record.status;
       document.getElementById('edit-notes').value = record.notes;
       document.getElementById('edit-modal').style.display = 'flex';
     }
@@ -792,7 +925,7 @@
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Salvar Alterações';
+        btn.textContent = 'Confirmar e Salvar';
       }
     }
 
