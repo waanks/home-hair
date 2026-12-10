@@ -114,9 +114,9 @@ body {
     padding: 105px 0 115px;
     text-align: center;
     background-color: #f3dfc4;
-    background-image: url('img/homehair.jpeg'), url('img/homehair.jpg');
+    background-image: url('img/homehair.jpeg');
     background-size: cover;
-    background-position: center 18%;
+    background-position: center center;
     background-repeat: no-repeat;
     border-bottom: 2px solid var(--dourado);
     overflow: hidden;
@@ -125,7 +125,7 @@ body {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, rgba(255, 253, 249, 0.78) 0%, rgba(243, 223, 196, 0.86) 100%);
+    background: radial-gradient(circle, rgba(255, 253, 249, 0.58) 0%, rgba(243, 223, 196, 0.74) 100%);
     z-index: 1;
 }
 
