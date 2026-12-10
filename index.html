@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Hair | Resultado de salão no conforto da sua casa</title>
+    <meta name="description" content="Serviços profissionais de cabeleireira no Condomínio Residencial Jardim Cabo Branco. Corte, pintura, escova, hidratação e reconstrução.">
+    
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-home">Home</span> <span class="logo-hair">Hair</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#servicos">Serviços</a>
+                <a href="#valores">Valores</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#agendar" class="btn-nav">Agendar Online</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero com imagem de fundo homehair) -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="badge"><i class="fas fa-home"></i> Condomínio Residencial Jardim Cabo Branco</span>
+            <h1>
+                <span class="title-serif">Home</span> 
+                <span class="title-script">Hair</span>
+            </h1>
+            <p class="slogan">Resultado de salão no conforto da sua casa.</p>
+            <p class="subtitle">Cuidado exclusivo, praticidade e acabamento impecável sem precisar sair do seu condomínio.</p>
+            
+            <div class="hero-buttons">
+                <a href="#agendar" class="btn-primary">
+                    <i class="far fa-calendar-check"></i> Agendar Horário Online
+                </a>
+                <a href="#valores" class="btn-secondary">Ver Tabela de Valores</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="features">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-house-user"></i></div>
+                <h3>Atendimento em Domicílio</h3>
+                <p>Comodidade total no Condomínio Residencial Jardim Cabo Branco.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-award"></i></div>
+                <h3>Qualidade Profissional</h3>
+                <p>Técnicas atualizadas e produtos selecionados para cada tipo de fio.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="far fa-heart"></i></div>
+                <h3>Beleza e Bem-estar</h3>
+                <p>Cuide de você e eleve sua autoestima sem trânsito ou espera.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nossos Serviços -->
+    <section id="servicos" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="heart-divider"><i class="far fa-heart"></i></span>
+                <h2>Nossos Serviços</h2>
+                <p>Escolha o serviço desejado para ver os horários livres na agenda</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cut"></i></div>
+                    <div class="service-info">
+                        <h3>Corte</h3>
+                        <p>Realce ainda mais sua beleza com cortes modernos, alinhados ao seu estilo e formato de rosto.</p>
+                        <button class="btn-service" data-service="Cortes Simples">Agendar Corte <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <div class="service-info">
+                        <h3>Pintura / Retoque</h3>
+                        <p>Cor sempre linda, vibrante e renovada, com cobertura uniforme e cuidado com a saúde capilar.</p>
+                        <button class="btn-service" data-service="Pintura, Luzes & Retoque">Agendar Pintura <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wind"></i></div>
+                    <div class="service-info">
+                        <h3>Escova Modeladora</h3>
+                        <p>Cabelos alinhados, soltos, com movimento natural e cheios de vida.</p>
+                        <button class="btn-service" data-service="Escova Modeladora - Médio">Agendar Escova <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <div class="service-info">
+                        <h3>Escova + Prancha</h3>
+                        <p>Brilho espelhado, disciplina duradoura e um acabamento impecável para qualquer ocasião.</p>
+                        <button class="btn-service" data-service="Escova + Prancha - Médio">Agendar Combo <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tint"></i></div>
+                    <div class="service-info">
+                        <h3>Hidratação</h3>
+                        <p>Reposição hídrica profunda para cabelos mais macios, sedosos, leves e hidratados.</p>
+                        <button class="btn-service" data-service="Lavagem + Hidratação">Agendar Hidratação <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-magic"></i></div>
+                    <div class="service-info">
+                        <h3>Reconstrução</h3>
+                        <p>Tratamento intensivo para força, resistência, elasticidade e renovação total dos fios.</p>
+                        <button class="btn-service" data-service="Lavagem + Reconstrução">Agendar Reconstrução <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabela de Valores -->
+    <section id="valores" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="heart-divider"><i class="far fa-heart"></i></span>
+                <h2>Tabela de Valores</h2>
+                <p>Valores para atendimento a domicílio por tamanho dos cabelos — toque em qualquer opção para marcar</p>
+            </div>
+
+            <div class="pricing-grid">
+                
+                <!-- Card 1: Escova Modeladora -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon"><i class="fas fa-wind"></i></span>
+                        <h3>Escova Modeladora</h3>
+                        <span class="pricing-tag">Por tamanho dos cabelos (2h)</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item btn-service" data-service="Escova Modeladora - Curto">
+                            <span>Cabelo Curto</span>
+                            <strong>R$ 35,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Escova Modeladora - Médio">
+                            <span>Cabelo Médio</span>
+                            <strong>R$ 40,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Escova Modeladora - Longo">
+                            <span>Cabelo Longo</span>
+                            <strong>R$ 50,00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Escova + Prancha -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon">✨</span>
+                        <h3>Escova + Prancha</h3>
+                        <span class="pricing-tag">Por tamanho dos cabelos (2h)</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item btn-service" data-service="Escova + Prancha - Curto">
+                            <span>Cabelo Curto</span>
+                            <strong>R$ 40,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Escova + Prancha - Médio">
+                            <span>Cabelo Médio</span>
+                            <strong>R$ 50,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Escova + Prancha - Longo">
+                            <span>Cabelo Longo</span>
+                            <strong>R$ 60,00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Cortes -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon"><i class="fas fa-cut"></i></span>
+                        <h3>Cortes</h3>
+                        <span class="pricing-tag">Valor único (1h)</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item pricing-item-detail btn-service" data-service="Cortes Simples">
+                            <div>
+                                <span class="item-title">Cortes Simples</span>
+                                <small>Aparar pontas, redondo, reto, V</small>
+                            </div>
+                            <strong>R$ 25,00</strong>
+                        </li>
+                        <li class="pricing-item pricing-item-detail btn-service" data-service="Cortes Específicos">
+                            <div>
+                                <span class="item-title">Cortes Específicos</span>
+                                <small>Camada, Long Bob</small>
+                            </div>
+                            <strong>R$ 40,00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Tratamentos & Coloração -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon"><i class="fas fa-tint"></i></span>
+                        <h3>Tratamentos & Cor</h3>
+                        <span class="pricing-tag">Cuidados especiais</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item btn-service" data-service="Lavagem + Hidratação">
+                            <span>Lavagem + Hidratação (30min)</span>
+                            <strong>R$ 15,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Lavagem + Reconstrução">
+                            <span>Lavagem + Reconstrução (30min)</span>
+                            <strong>R$ 40,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Pintura, Luzes & Retoque">
+                            <span>Pintura, Luzes & Retoque (4h)</span>
+                            <strong class="consult-price">Consultar</strong>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Avisos e Condições Especiais -->
+            <div class="pricing-notes">
+                <div class="note-box">
+                    <i class="fas fa-sparkles"></i>
+                    <div>
+                        <strong class="note-title">Atendimento Personalizado 🥰</strong>
+                        <p>Você pode combinar mais de um serviço no mesmo agendamento para cuidar completo dos seus fios.</p>
+                    </div>
+                </div>
+                <div class="note-box">
+                    <i class="fas fa-home"></i>
+                    <div>
+                        <strong class="note-title">Atendimento na Minha Residência 🌸</strong>
+                        <p>Os valores acima já são para atendimento a domicílio. Caso prefira ser atendida na minha residência, há um adicional de apenas <strong>R$ 10,00</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Agendamento Online Integrado com Google Agenda -->
+    <section id="agendar" class="booking-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="heart-divider"><i class="far fa-heart"></i></span>
+                <h2>Agendamento Online</h2>
+                <p>Seg a Sáb, das 08h às 19h — Marque um ou mais serviços e veja os horários livres</p>
+            </div>
+
+            <div class="booking-card">
+                <form id="booking-form" class="booking-form">
+                    
+                    <!-- Seleção Múltipla de Serviços -->
+                    <div class="form-group">
+                        <label><i class="fas fa-cut"></i> Selecione o(s) Serviço(s) Desejado(s) * <small class="label-hint">(Você pode marcar mais de 1 opção)</small></label>
+                        
+                        <div class="services-checklist" id="services-checklist">
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova Modeladora - Curto" data-duration="120" data-price="35">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova Modeladora - Curto</strong>
+                                    <small>2h • R$ 35,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova Modeladora - Médio" data-duration="120" data-price="40">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova Modeladora - Médio</strong>
+                                    <small>2h • R$ 40,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova Modeladora - Longo" data-duration="120" data-price="50">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova Modeladora - Longo</strong>
+                                    <small>2h • R$ 50,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova + Prancha - Curto" data-duration="120" data-price="40">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova + Prancha - Curto</strong>
+                                    <small>2h • R$ 40,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova + Prancha - Médio" data-duration="120" data-price="50">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova + Prancha - Médio</strong>
+                                    <small>2h • R$ 50,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Escova + Prancha - Longo" data-duration="120" data-price="60">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Escova + Prancha - Longo</strong>
+                                    <small>2h • R$ 60,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Lavagem + Hidratação" data-duration="30" data-price="15">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Lavagem + Hidratação</strong>
+                                    <small>30min • R$ 15,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Lavagem + Reconstrução" data-duration="30" data-price="40">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Lavagem + Reconstrução</strong>
+                                    <small>30min • R$ 40,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Cortes Simples" data-duration="60" data-price="25">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Cortes Simples</strong>
+                                    <small>1h • R$ 25,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Cortes Específicos" data-duration="60" data-price="40">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Cortes Específicos (Camada/Long Bob)</strong>
+                                    <small>1h • R$ 40,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Pintura, Luzes & Retoque" data-duration="240" data-price="0" data-consult="true">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Pintura, Luzes & Retoque</strong>
+                                    <small>4h • Consultar valor</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Resumo Dinâmico de Tempo e Valor -->
+                        <div id="selection-summary" class="selection-summary" style="display: none;"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-date"><i class="far fa-calendar-alt"></i> Data do Atendimento *</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-location"><i class="fas fa-home"></i> Local do Atendimento *</label>
+                            <select id="booking-location" required>
+                                <option value="Em domicílio (na residência da cliente - sem taxa)" data-fee="0">Na minha residência (Domicílio - sem taxa)</option>
+                                <option value="Na residência da profissional (+ R$ 10,00)" data-fee="10">Na residência da profissional (+ R$ 10,00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Grade de Horários Disponíveis -->
+                    <div class="form-group">
+                        <label><i class="far fa-clock"></i> Horários Disponíveis *</label>
+                        <div id="slots-container" class="slots-grid">
+                            <p class="slots-message">Marque pelo menos um serviço e escolha a data para ver os horários livres...</p>
+                        </div>
+                        <input type="hidden" id="booking-time" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-name"><i class="far fa-user"></i> Seu Nome *</label>
+                            <input type="text" id="booking-name" placeholder="Ex: Maria Silva" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-phone"><i class="fab fa-whatsapp"></i> Seu WhatsApp *</label>
+                            <input type="tel" id="booking-phone" placeholder="Ex: (83) 99999-9999" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-bloco"><i class="fas fa-building"></i> Bloco *</label>
+                            <select id="booking-bloco" required>
+                                <option value="">Selecione seu bloco...</option>
+                                <option value="1">Bloco 1</option>
+                                <option value="2">Bloco 2</option>
+                                <option value="3">Bloco 3</option>
+                                <option value="4">Bloco 4</option>
+                                <option value="5">Bloco 5</option>
+                                <option value="6">Bloco 6</option>
+                                <option value="7">Bloco 7</option>
+                                <option value="8">Bloco 8</option>
+                                <option value="9">Bloco 9</option>
+                                <option value="10">Bloco 10</option>
+                                <option value="11">Bloco 11</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-ap"><i class="fas fa-door-closed"></i> Apartamento *</label>
+                            <input type="text" id="booking-ap" placeholder="Ex: 102" required>
+                        </div>
+                    </div>
+
+                    <div id="booking-feedback" class="booking-feedback" style="display: none;"></div>
+
+                    <button type="submit" id="btn-submit-booking" class="btn-submit-booking">
+                        <i class="far fa-calendar-check"></i> Confirmar Agendamento na Agenda
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Clientes: Slide Interno de Fotos + Vídeo Abaixo de Cada Item -->
+    <section id="resultados" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="heart-divider"><i class="far fa-heart"></i></span>
+                <h2>Resultados Reais</h2>
+                <p>Passe as fotos dentro de cada categoria e confira o vídeo do resultado logo abaixo</p>
+            </div>
+
+            <div class="gallery-grid">
+                
+                <!-- COLUNA 1: Escova Modeladora & Brilho -->
+                <div class="result-column">
+                    <div class="inner-slider" data-title="Escova Modeladora & Brilho">
+                        <div class="inner-slides">
+                            <img src="img/f1.jpeg" class="active" alt="Escova Modeladora Foto 1">
+                            <img src="img/f3.jpeg" alt="Escova Modeladora Foto 3">
+                            <img src="img/f4.jpeg" alt="Escova Modeladora Foto 4">
+                            <img src="img/f5.jpeg" alt="Escova Modeladora Foto 5">
+                            <img src="img/f7.jpeg" alt="Escova Modeladora Foto 7">
+                            <img src="img/f8.jpeg" alt="Escova Modeladora Foto 8">
+                            <img src="img/f9.jpeg" alt="Escova Modeladora Foto 9">
+                        </div>
+                        <button class="inner-btn inner-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+                        <button class="inner-btn inner-next" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+                        <div class="inner-dots"></div>
+                        <div class="gallery-caption">Escova Modeladora & Brilho</div>
+                    </div>
+
+                    <div class="result-video-box" data-title="Vídeo: Escova Modeladora & Brilho">
+                        <video src="img/vem.mp4" muted loop playsinline autoplay></video>
+                        <div class="video-badge"><i class="fas fa-play"></i></div>
+                        <div class="video-label">Vídeo do Resultado</div>
+                    </div>
+                </div>
+
+                <!-- COLUNA 2: Corte & Hidratação Profunda -->
+                <div class="result-column">
+                    <div class="inner-slider" data-title="Corte & Hidratação Profunda">
+                        <div class="inner-slides">
+                            <img src="img/fch1.jpeg" class="active" alt="Corte e Hidratação Foto 1">
+                        </div>
+                        <button class="inner-btn inner-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+                        <button class="inner-btn inner-next" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+                        <div class="inner-dots"></div>
+                        <div class="gallery-caption">Corte & Hidratação Profunda</div>
+                    </div>
+
+                    <div class="result-video-box" data-title="Vídeo: Corte & Hidratação Profunda">
+                        <video src="img/vch.mp4" muted loop playsinline autoplay></video>
+                        <div class="video-badge"><i class="fas fa-play"></i></div>
+                        <div class="video-label">Vídeo do Resultado</div>
+                    </div>
+                </div>
+
+                <!-- COLUNA 3: Pintura, Luzes & Retoque -->
+                <div class="result-column">
+                    <div class="inner-slider" data-title="Pintura, Luzes & Retoque">
+                        <div class="inner-slides">
+                            <img src="img/fp1.jpeg" class="active" alt="Cabelo com Luzes Foto 1">
+                            <img src="img/fp.jpeg" alt="Cabelo com Luzes Foto">
+                            <img src="img/fp2.jpeg" alt="Cabelo com Luzes Foto 2">
+                            <img src="img/fp3.jpeg" alt="Cabelo com Luzes Foto 2">
+                            <img src="img/fp4.jpeg" alt="Cabelo com Luzes Foto 2">
+                        </div>
+                        <button class="inner-btn inner-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+                        <button class="inner-btn inner-next" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+                        <div class="inner-dots"></div>
+                        <div class="gallery-caption">Pintura, Luzes & Retoque</div>
+                    </div>
+
+                    <div class="result-video-box" data-title="Vídeo: Pintura, Luzes & Retoque">
+                        <video src="img/vp.mp4" muted loop playsinline autoplay></video>
+                        <div class="video-badge"><i class="fas fa-play"></i></div>
+                        <div class="video-label">Vídeo do Resultado</div>
+                    </div>
+                </div>
+
+                <!-- COLUNA 4: Escova + Prancha -->
+                <div class="result-column">
+                    <div class="inner-slider" data-title="Escova + Prancha">
+                        <div class="inner-slides">
+                            <img src="img/fep.jpeg" class="active" alt="Escova e Prancha Foto 1">
+                        </div>
+                        <button class="inner-btn inner-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+                        <button class="inner-btn inner-next" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+                        <div class="inner-dots"></div>
+                        <div class="gallery-caption">Escova + Prancha</div>
+                    </div>
+
+                    <div class="result-video-box" data-title="Vídeo: Escova + Prancha">
+                        <video src="img/vep.mp4" muted loop playsinline autoplay></video>
+                        <div class="video-badge"><i class="fas fa-play"></i></div>
+                        <div class="video-label">Vídeo do Resultado</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Chamada Final -->
+    <section id="localizacao" class="cta-section">
+        <div class="container cta-box">
+            <h2>Cuide de você, eleve sua autoestima! <i class="far fa-heart"></i></h2>
+            <p class="location-text">
+                <i class="fas fa-map-marker-alt"></i> Atendimentos exclusivos no <strong>Condomínio Residencial Jardim Cabo Branco, Portal do Sol / Paraíba</strong>
+            </p>
+            <a href="https://wa.me/5579991130692?text=Olá!%20Gostaria%20de%20tirar%20uma%20dúvida%20sobre%20a%20Home%20Hair." target="_blank" class="btn-whatsapp-large">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <span>Dúvidas? Fale no WhatsApp!</span>
+                    <strong>(79) 99113-0692</strong>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+            <p class="footer-brand">Home Hair — Resultado de salão no conforto da sua casa.</p>
+            <p class="footer-copy">&copy; <span id="year"></span> Home Hair. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5579991130692?text=Olá!%20Gostaria%20de%20agendar%20um%20horário." target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal para Visualizar Foto ou Vídeo Ampliado -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" alt="Foto ampliada">
+        <video class="lightbox-img" id="lightbox-video" controls playsinline style="display: none;"></video>
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
