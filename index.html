@@ -6,7 +6,15 @@
     <title>Home Hair | Resultado de salão no conforto da sua casa</title>
     <link rel="icon" href="img/favicon.jpeg?v=1" type="image/jpeg">
     <link rel="shortcut icon" href="img/favicon.jpeg?v=1" type="image/jpeg">
-    <meta name="description" content="Serviços profissionais de cabeleireira no Condomínio Residencial Jardim Cabo Branco. Corte, pintura, escova, hidratação e reconstrução.">
+    <meta name="description" content="Serviços profissionais de cabeleireira no Condomínio Residencial Jardim Cabo Branco. Corte, pintura, progressiva, botox, escova, hidratação e reconstrução.">
+
+    <!-- Configuração de Aplicativo (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7a1212">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Home Hair">
+    <link rel="apple-touch-icon" href="img/favicon.jpeg">
     
     <!-- Fontes Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +66,9 @@
                     <i class="far fa-calendar-check"></i> Agendar Horário Online
                 </a>
                 <a href="#valores" class="btn-secondary">Ver Tabela de Valores</a>
+                <button type="button" id="btn-install-app" class="btn-install-app" style="display: none;">
+                    <i class="fas fa-mobile-alt"></i> Instalar App no Celular
+                </button>
             </div>
         </div>
     </section>
@@ -107,7 +118,7 @@
                     <div class="service-info">
                         <h3>Pintura / Retoque</h3>
                         <p>Cor sempre linda, vibrante e renovada, com cobertura uniforme e cuidado com a saúde capilar.</p>
-                        <button class="btn-service" data-service="Pintura, Luzes & Retoque">Agendar Pintura <i class="fas fa-arrow-right"></i></button>
+                        <button class="btn-service" data-service="Pintura">Agendar Pintura <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
 
@@ -248,9 +259,59 @@
                             <span>Lavagem + Reconstrução (30min)</span>
                             <strong>R$ 40,00</strong>
                         </li>
-                        <li class="pricing-item btn-service" data-service="Pintura, Luzes & Retoque">
-                            <span>Pintura, Luzes & Retoque (4h)</span>
-                            <strong class="consult-price">Consultar</strong>
+                        <li class="pricing-item btn-service" data-service="Pintura">
+                            <span>Pintura (1h30)</span>
+                            <strong>R$ 40,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Retoque de Raiz">
+                            <span>Retoque de Raiz (1h30)</span>
+                            <strong>R$ 30,00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Progressiva -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon"><i class="fas fa-star"></i></span>
+                        <h3>Progressiva</h3>
+                        <span class="pricing-tag">Por tamanho dos cabelos (4h a 6h)</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item btn-service" data-service="Progressiva - Curto">
+                            <span>Cabelo Curto (4h)</span>
+                            <strong>R$ 120,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Progressiva - Médio">
+                            <span>Cabelo Médio (5h)</span>
+                            <strong>R$ 150,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Progressiva - Longo">
+                            <span>Cabelo Longo (6h)</span>
+                            <strong>R$ 180,00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: Botox -->
+                <div class="pricing-card">
+                    <div class="pricing-card-header">
+                        <span class="pricing-icon"><i class="fas fa-gem"></i></span>
+                        <h3>Botox</h3>
+                        <span class="pricing-tag">Por tamanho dos cabelos (2h30 a 3h30)</span>
+                    </div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item btn-service" data-service="Botox - Curto">
+                            <span>Cabelo Curto (2h30)</span>
+                            <strong>R$ 100,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Botox - Médio">
+                            <span>Cabelo Médio (3h)</span>
+                            <strong>R$ 130,00</strong>
+                        </li>
+                        <li class="pricing-item btn-service" data-service="Botox - Longo">
+                            <span>Cabelo Longo (3h30)</span>
+                            <strong>R$ 150,00</strong>
                         </li>
                     </ul>
                 </div>
@@ -385,11 +446,74 @@
                             </label>
 
                             <label class="service-check-item">
-                                <input type="checkbox" name="services" value="Pintura, Luzes & Retoque" data-duration="240" data-price="0" data-consult="true">
+                                <input type="checkbox" name="services" value="Pintura" data-duration="90" data-price="40">
                                 <span class="check-box-custom"><i class="fas fa-check"></i></span>
                                 <span class="check-info">
-                                    <strong>Pintura, Luzes & Retoque</strong>
-                                    <small>4h • Consultar valor</small>
+                                    <strong>Pintura</strong>
+                                    <small>1h30 • R$ 40,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Retoque de Raiz" data-duration="90" data-price="30">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Retoque de Raiz</strong>
+                                    <small>1h30 • R$ 30,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Progressiva - Curto" data-duration="240" data-price="120">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Progressiva - Curto</strong>
+                                    <small>4h • R$ 120,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Progressiva - Médio" data-duration="300" data-price="150">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Progressiva - Médio</strong>
+                                    <small>5h • R$ 150,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Progressiva - Longo" data-duration="360" data-price="180">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Progressiva - Longo</strong>
+                                    <small>6h • R$ 180,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Botox - Curto" data-duration="150" data-price="100">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Botox - Curto</strong>
+                                    <small>2h30 • R$ 100,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Botox - Médio" data-duration="180" data-price="130">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Botox - Médio</strong>
+                                    <small>3h • R$ 130,00</small>
+                                </span>
+                            </label>
+
+                            <label class="service-check-item">
+                                <input type="checkbox" name="services" value="Botox - Longo" data-duration="210" data-price="150">
+                                <span class="check-box-custom"><i class="fas fa-check"></i></span>
+                                <span class="check-info">
+                                    <strong>Botox - Longo</strong>
+                                    <small>3h30 • R$ 150,00</small>
                                 </span>
                             </label>
                         </div>
@@ -606,6 +730,19 @@
         <img class="lightbox-img" id="lightbox-img" alt="Foto ampliada">
         <video class="lightbox-img" id="lightbox-video" controls playsinline style="display: none;"></video>
         <div id="lightbox-caption"></div>
+    </div>
+
+    <!-- Modal de Instrução de Instalação para iPhone (iOS) -->
+    <div id="ios-install-modal" class="lightbox" style="display: none;">
+        <div style="background:#fff; border:2px solid #c59b4b; border-radius:20px; max-width:360px; padding:26px; text-align:center; color:#381814; position:relative;">
+            <span id="close-ios-modal" style="position:absolute; top:10px; right:16px; font-size:1.8rem; cursor:pointer; color:#7a1212;">&times;</span>
+            <h3 style="font-family:'Playfair Display',serif; color:#7a1212; margin-bottom:10px;">Instalar App no iPhone</h3>
+            <p style="font-size:0.92rem; color:#553833; margin-bottom:16px;">Adicione a <strong>Home Hair</strong> na tela inicial do seu iPhone em 2 toques:</p>
+            <ol style="text-align:left; font-size:0.9rem; line-height:1.7; padding-left:20px; color:#381814;">
+                <li>Toque no ícone de <strong>Compartilhar</strong> <i class="fas fa-share-square" style="color:#007aff;"></i> na barra inferior do Safari.</li>
+                <li>Role para baixo e toque em <strong>"Adicionar à Tela de Início"</strong> <i class="far fa-plus-square"></i>.</li>
+            </ol>
+        </div>
     </div>
 
     <!-- JavaScript -->
