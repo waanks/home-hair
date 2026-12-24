@@ -136,6 +136,7 @@
     .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-block; }
     .badge-ok { background: #d4edda; color: #155724; }
     .badge-low { background: #f8d7da; color: #842029; }
+    .badge-pay { background: #f2e6da; color: var(--wine); border: 1px solid #d6bc9c; font-size: 11px; padding: 3px 9px; border-radius: 14px; font-weight: 600; white-space: nowrap; }
 
     .diff-plus { color: var(--green); font-size: 12px; font-weight: 600; }
     .diff-minus { color: var(--red); font-size: 12px; font-weight: 600; }
@@ -267,7 +268,7 @@
 
       <!-- FILTROS AVANÇADOS -->
       <div class="filters-bar">
-        <input type="text" id="filter-search" placeholder="Buscar por texto livre (cliente, serviço ou produto)..." oninput="renderAll()">
+        <input type="text" id="filter-search" placeholder="Buscar por texto livre (cliente, serviço, produto ou pagamento)..." oninput="renderAll()">
         <input type="date" id="filter-date" title="Filtrar por data específica" onchange="renderAll()">
         <input type="time" id="filter-time" title="Filtrar por horário" onchange="renderAll()">
         <select id="filter-client" onchange="renderAll()">
@@ -275,6 +276,15 @@
         </select>
         <select id="filter-service" onchange="renderAll()">
           <option value="ALL">Todos os serviços</option>
+        </select>
+        <select id="filter-payment" onchange="renderAll()">
+          <option value="ALL">Todos os pagamentos</option>
+          <option value="Pix">Pix</option>
+          <option value="Espécie">Espécie (Dinheiro)</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Link InfinitePay">Link InfinitePay</option>
+          <option value="EMPTY">Não informado</option>
         </select>
         <select id="filter-month" onchange="renderAll()">
           <option value="ALL">Todos os meses</option>
@@ -354,6 +364,7 @@
               <th>Data / Hora</th>
               <th>Cliente</th>
               <th>Serviços (Agendado vs. Realizado)</th>
+              <th>Pagamento</th>
               <th>Valor Original</th>
               <th>Valor Final</th>
               <th>Ação</th>
@@ -497,6 +508,17 @@
         <div class="readonly-box" id="edit-original-info"></div>
       </div>
       <div class="form-group">
+        <label>Método de Pagamento *</label>
+        <select id="edit-payment">
+          <option value="">Selecione como a cliente pagou...</option>
+          <option value="Pix">Pix</option>
+          <option value="Espécie">Espécie (Dinheiro)</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Link InfinitePay">Link InfinitePay</option>
+        </select>
+      </div>
+      <div class="form-group">
         <label>Serviços Efetivamente Realizados</label>
         <input type="text" id="edit-services">
       </div>
@@ -531,6 +553,16 @@
       <div class="form-group"><label>Data (DD/MM/AAAA)</label><input type="text" id="man-date"></div>
       <div class="form-group"><label>Serviços Realizados</label><input type="text" id="man-services" placeholder="Ex: Escova + Hidratação"></div>
       <div class="form-group"><label>Valor Cobrado (R$)</label><input type="number" step="0.01" id="man-price" placeholder="100.00"></div>
+      <div class="form-group">
+        <label>Método de Pagamento</label>
+        <select id="man-payment">
+          <option value="Pix">Pix</option>
+          <option value="Espécie">Espécie (Dinheiro)</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Link InfinitePay">Link InfinitePay</option>
+        </select>
+      </div>
       <div class="form-group"><label>Observações</label><input type="text" id="man-notes" placeholder="Ex: Atendimento encaixe"></div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal('manual-modal')">Cancelar</button>
@@ -757,6 +789,7 @@
       document.getElementById('filter-time').value = '';
       document.getElementById('filter-client').value = 'ALL';
       document.getElementById('filter-service').value = 'ALL';
+      document.getElementById('filter-payment').value = 'ALL';
       document.getElementById('filter-month').value = 'ALL';
       renderAll();
     }
@@ -771,6 +804,7 @@
       const timeInput = document.getElementById('filter-time').value;
       const clientFilter = document.getElementById('filter-client').value;
       const serviceFilter = document.getElementById('filter-service').value;
+      const paymentFilter = document.getElementById('filter-payment').value;
       const monthFilter = document.getElementById('filter-month').value;
 
       let targetDateBR = '';
@@ -780,10 +814,12 @@
       }
 
       const filtered = allRecords.filter(r => {
+        const pm = (r.paymentMethod || '').trim();
         const matchSearch = !search ||
           r.client.toLowerCase().includes(search) ||
           r.servicesOriginal.toLowerCase().includes(search) ||
-          r.servicesFinal.toLowerCase().includes(search);
+          r.servicesFinal.toLowerCase().includes(search) ||
+          pm.toLowerCase().includes(search);
 
         const matchDate = !targetDateBR || r.date === targetDateBR;
         const matchTime = !timeInput || (r.time && r.time.startsWith(timeInput));
@@ -791,11 +827,13 @@
         const matchService = serviceFilter === 'ALL' ||
           r.servicesOriginal.toLowerCase().includes(serviceFilter.toLowerCase()) ||
           r.servicesFinal.toLowerCase().includes(serviceFilter.toLowerCase());
+        const matchPayment = paymentFilter === 'ALL' ||
+          (paymentFilter === 'EMPTY' ? pm === '' : pm === paymentFilter);
 
         const p = (r.date || '').split('/');
         const matchMonth = monthFilter === 'ALL' || (p.length === 3 && `${p[1]}/${p[2]}` === monthFilter);
 
-        return matchSearch && matchDate && matchTime && matchClient && matchService && matchMonth;
+        return matchSearch && matchDate && matchTime && matchClient && matchService && matchPayment && matchMonth;
       });
 
       const filteredPurchases = allPurchases.filter(pu => {
@@ -842,8 +880,7 @@
           <td><strong>${r.servicesOriginal}</strong></td>
           <td><strong style="color:var(--amber);">${formatBRL(r.priceOriginal)}</strong></td>
           <td><div class="action-group">
-            <button class="btn-conclude" onclick='quickConclude(${JSON.stringify(r)})'><i class="fas fa-check"></i> Concluir</button>
-            <button class="btn-edit" onclick='openEditModal(${JSON.stringify(r)}, true)'><i class="fas fa-pen"></i> c/ Ajuste</button>
+            <button class="btn-conclude" onclick='openEditModal(${JSON.stringify(r)}, true)'><i class="fas fa-check"></i> Concluir</button>
             <button class="btn-reject" onclick='rejectRecord(${JSON.stringify(r)})'><i class="fas fa-trash-alt"></i></button>
           </div></td>`;
         pendingTbody.appendChild(tr);
@@ -851,7 +888,7 @@
 
       // Aba 2: Concluídos
       const concludedTbody = document.getElementById('concluded-tbody');
-      concludedTbody.innerHTML = concludedList.length ? '' : '<tr><td colspan="6" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum atendimento concluído neste filtro.</td></tr>';
+      concludedTbody.innerHTML = concludedList.length ? '' : '<tr><td colspan="7" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum atendimento concluído neste filtro.</td></tr>';
       concludedList.forEach(r => {
         const itemDiff = r.priceFinal - r.priceOriginal;
         let diffHtml = '';
@@ -860,11 +897,15 @@
         const changedServices = r.servicesFinal !== r.servicesOriginal
           ? `<div style="font-size:12px;color:#7a5c57;text-decoration:line-through;">${r.servicesOriginal}</div><strong>${r.servicesFinal}</strong>`
           : `<strong>${r.servicesFinal}</strong>`;
+        const payBadge = r.paymentMethod
+          ? `<span class="badge-pay">${r.paymentMethod}</span>`
+          : `<span style="font-size:12px;color:#999;">Não informado</span>`;
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong>${r.date}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.time}</span></td>
           <td><strong>${r.client}</strong><br><span style="font-size:12px;color:#7a5c57;">${r.phone}</span></td>
           <td>${changedServices}${r.notes ? `<div style="font-size:12px;color:#6c757d;">${r.notes}</div>` : ''}</td>
+          <td>${payBadge}</td>
           <td>${formatBRL(r.priceOriginal)}</td>
           <td><strong style="color:var(--green);">${formatBRL(r.priceFinal)}</strong>${diffHtml}</td>
           <td><div class="action-group">
@@ -1195,15 +1236,6 @@
       return res.json();
     }
 
-    async function quickConclude(r) {
-      if (!confirm(`Confirmar atendimento de ${r.client} (${formatBRL(r.priceOriginal)})?`)) return;
-      const data = await postAction({
-        action: 'updateFinance', password: currentPassword, rowNumber: r.rowNumber,
-        servicesFinal: r.servicesOriginal, priceFinal: r.priceOriginal, status: 'Concluído', notes: r.notes || ''
-      });
-      if (data.status === 'ok') await loadData(); else alert('Erro: ' + data.message);
-    }
-
     async function rejectRecord(r) {
       if (!confirm(`Excluir definitivamente o registro de ${r.client} (${r.date})?`)) return;
       const data = await postAction({ action: 'deleteFinance', password: currentPassword, rowNumber: r.rowNumber });
@@ -1211,9 +1243,10 @@
     }
 
     function openEditModal(r, forceConclude) {
-      document.getElementById('modal-title').textContent = forceConclude ? 'Concluir com Ajuste' : 'Editar Atendimento';
+      document.getElementById('modal-title').textContent = forceConclude ? 'Concluir Atendimento' : 'Editar Atendimento';
       document.getElementById('edit-row').value = r.rowNumber;
       document.getElementById('edit-original-info').innerHTML = `<strong>Cliente:</strong> ${r.client} (${r.date})<br><strong>Original:</strong> ${r.servicesOriginal} (${formatBRL(r.priceOriginal)})`;
+      document.getElementById('edit-payment').value = r.paymentMethod || '';
       document.getElementById('edit-services').value = r.servicesFinal;
       document.getElementById('edit-price').value = r.priceFinal;
       document.getElementById('edit-status').value = forceConclude ? 'Concluído' : r.status;
@@ -1222,13 +1255,22 @@
     }
 
     async function saveEdit() {
+      const status = document.getElementById('edit-status').value;
+      const paymentMethod = document.getElementById('edit-payment').value;
+      if (status === 'Concluído' && !paymentMethod) {
+        return alert('Por favor, selecione o Método de Pagamento antes de concluir.');
+      }
+
       const btn = document.getElementById('btn-save-edit'); btn.disabled = true; btn.textContent = 'Salvando...';
       try {
         const data = await postAction({
-          action: 'updateFinance', password: currentPassword, rowNumber: document.getElementById('edit-row').value,
+          action: 'updateFinance',
+          password: currentPassword,
+          rowNumber: document.getElementById('edit-row').value,
           servicesFinal: document.getElementById('edit-services').value.trim(),
           priceFinal: document.getElementById('edit-price').value,
-          status: document.getElementById('edit-status').value,
+          status,
+          paymentMethod,
           notes: document.getElementById('edit-notes').value.trim()
         });
         if (data.status === 'ok') { closeModal('edit-modal'); await loadData(); } else alert('Erro: ' + data.message);
@@ -1237,6 +1279,7 @@
 
     function openManualModal() {
       document.getElementById('man-date').value = todayBR();
+      document.getElementById('man-payment').value = 'Pix';
       ['man-client','man-phone','man-services','man-price','man-notes'].forEach(id => document.getElementById(id).value = '');
       document.getElementById('manual-modal').style.display = 'flex';
     }
@@ -1253,7 +1296,9 @@
           phone: document.getElementById('man-phone').value.trim(),
           date: document.getElementById('man-date').value.trim(),
           servicesFinal: services, priceOriginal: price, priceFinal: price,
-          status: 'Concluído', notes: document.getElementById('man-notes').value.trim()
+          status: 'Concluído',
+          paymentMethod: document.getElementById('man-payment').value,
+          notes: document.getElementById('man-notes').value.trim()
         });
         if (data.status === 'ok') { closeModal('manual-modal'); await loadData(); } else alert('Erro: ' + data.message);
       } finally { btn.disabled = false; btn.textContent = 'Adicionar'; }
