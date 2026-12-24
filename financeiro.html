@@ -250,6 +250,9 @@
         </button>
         <button class="btn-gold" onclick="openPurchaseModal()"><i class="fas fa-shopping-bag"></i> Registrar Compra</button>
         <button class="btn-gold" onclick="openManualModal()"><i class="fas fa-plus"></i> Novo Atendimento</button>
+        <button class="btn-outline-light" onclick="openBlockModal()">
+          <i class="fas fa-calendar-times"></i> Bloquear Agenda
+        </button>
         <button class="btn-outline-light" onclick="loadData()"><i class="fas fa-sync-alt"></i> Atualizar</button>
         <button class="btn-outline-light" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
       </div>
@@ -321,6 +324,9 @@
         </button>
         <button class="tab-btn" id="tab-btn-clients" onclick="switchTab('clients')">
           <i class="fas fa-users"></i> Clientes
+        </button>
+        <button class="tab-btn" id="tab-btn-blocks" onclick="switchTab('blocks')">
+          <i class="fas fa-ban"></i> Bloqueios da Agenda
         </button>
       </div>
 
@@ -413,6 +419,25 @@
             </tr>
           </thead>
           <tbody id="clients-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- ABA 6: BLOQUEIOS DA AGENDA -->
+      <div id="tab-blocks" class="table-card" style="display:none;">
+        <div class="table-toolbar">
+          <strong>Feriados, Folgas e Horários Bloqueados (próximos 90 dias)</strong>
+          <button class="btn-gold" onclick="openBlockModal()"><i class="fas fa-plus"></i> Novo Bloqueio</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Horário Bloqueado</th>
+              <th>Motivo</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="blocks-tbody"></tbody>
         </table>
       </div>
 
@@ -572,6 +597,39 @@
     </div>
   </div>
 
+  <!-- MODAL BLOQUEAR AGENDA -->
+  <div class="modal-backdrop" id="block-modal">
+    <div class="modal">
+      <h3><i class="fas fa-calendar-times" style="color:var(--red)"></i> Bloquear Agenda</h3>
+      <div class="form-group">
+        <label>Data *</label>
+        <input type="date" id="block-date">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Bloqueio *</label>
+        <select id="block-mode" onchange="toggleBlockTimeFields()">
+          <option value="FULL_DAY">Dia todo (00:00 às 23:59)</option>
+          <option value="MORNING">Turno Manhã (08:00 às 12:00)</option>
+          <option value="AFTERNOON">Turno Tarde (12:00 às 18:00)</option>
+          <option value="NIGHT">Turno Noite (18:00 às 23:59)</option>
+          <option value="CUSTOM">Horário específico</option>
+        </select>
+      </div>
+      <div class="form-row" id="block-custom-times" style="display:none;">
+        <div class="form-group"><label>De</label><input type="time" id="block-start" value="14:00"></div>
+        <div class="form-group"><label>Até</label><input type="time" id="block-end" value="16:00"></div>
+      </div>
+      <div class="form-group">
+        <label>Motivo (aparece só para vocês)</label>
+        <input type="text" id="block-reason" placeholder="Ex: Feriado, Consulta médica, Folga...">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('block-modal')">Cancelar</button>
+        <button class="btn-primary" style="width:auto;" id="btn-save-block" onclick="saveBlock()">Bloquear na Agenda</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_Ur1D8DmY3jFgCpc5lVbQbmXWRIIIJ2Lgzk1cp04RTvMajWk348VDfgQAYy5BloEc/exec';
     const MONTHLY_PROFIT_GOAL = 3000;
@@ -579,6 +637,7 @@
     let allRecords = [];
     let allStock = [];
     let allPurchases = [];
+    let allBlocks = [];
     let monthlyChartInstance = null;
     let servicesChartInstance = null;
     let isPerformanceOpen = false;
@@ -602,6 +661,7 @@
           allRecords = data.records || [];
           allStock = data.stock || [];
           allPurchases = data.purchases || [];
+          allBlocks = data.blocks || [];
           document.getElementById('login-screen').style.display = 'none';
           document.getElementById('dashboard-screen').style.display = 'block';
           populateMonthFilter();
@@ -626,6 +686,7 @@
         allRecords = data.records || [];
         allStock = data.stock || [];
         allPurchases = data.purchases || [];
+        allBlocks = data.blocks || [];
         populateMonthFilter();
         renderAll();
         if (isPerformanceOpen) renderPerformanceCharts();
@@ -816,6 +877,7 @@
       renderStock(search);
       renderPurchases(filteredPurchases);
       renderClientsRanking(concludedList);
+      renderBlocks();
     }
 
     function renderStock(search) {
@@ -893,9 +955,76 @@
       });
     }
 
+    function renderBlocks() {
+      const tbody = document.getElementById('blocks-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = allBlocks.length
+        ? ''
+        : '<tr><td colspan="4" style="text-align:center;color:#7a5c57;padding:28px;">Nenhum bloqueio ativo nos próximos 90 dias.</td></tr>';
+      allBlocks.forEach(b => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${b.date}</strong></td>
+          <td>${b.timeRange}</td>
+          <td>${b.reason}</td>
+          <td><button class="btn-reject" onclick="removeBlock('${b.eventId}')"><i class="fas fa-unlock"></i> Desbloquear</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openBlockModal() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      document.getElementById('block-date').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('block-mode').value = 'FULL_DAY';
+      document.getElementById('block-reason').value = '';
+      toggleBlockTimeFields();
+      document.getElementById('block-modal').style.display = 'flex';
+    }
+
+    function toggleBlockTimeFields() {
+      const mode = document.getElementById('block-mode').value;
+      document.getElementById('block-custom-times').style.display = mode === 'CUSTOM' ? 'grid' : 'none';
+    }
+
+    async function saveBlock() {
+      const date = document.getElementById('block-date').value;
+      if (!date) return alert('Selecione uma data.');
+      const btn = document.getElementById('btn-save-block');
+      btn.disabled = true; btn.textContent = 'Bloqueando...';
+      try {
+        const data = await postAction({
+          action: 'addBlock',
+          password: currentPassword,
+          date,
+          mode: document.getElementById('block-mode').value,
+          startTime: document.getElementById('block-start').value,
+          endTime: document.getElementById('block-end').value,
+          reason: document.getElementById('block-reason').value.trim() || 'Indisponível'
+        });
+        if (data.status === 'ok') {
+          closeModal('block-modal');
+          await loadData();
+          switchTab('blocks');
+        } else {
+          alert('Erro: ' + data.message);
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = 'Bloquear na Agenda';
+      }
+    }
+
+    async function removeBlock(eventId) {
+      if (!confirm('Desbloquear este período e liberar novamente na agenda?')) return;
+      const data = await postAction({ action: 'deleteBlock', password: currentPassword, eventId });
+      if (data.status === 'ok') await loadData(); else alert('Erro: ' + data.message);
+    }
+
     function switchTab(tab) {
       if (isPerformanceOpen) togglePerformanceView();
-      ['pending', 'concluded', 'stock', 'purchases', 'clients'].forEach(t => {
+      ['pending', 'concluded', 'stock', 'purchases', 'clients', 'blocks'].forEach(t => {
         document.getElementById(`tab-${t}`).style.display = t === tab ? 'block' : 'none';
         document.getElementById(`tab-btn-${t}`).classList.toggle('active', t === tab);
       });
@@ -912,7 +1041,8 @@
         document.getElementById('tab-concluded'),
         document.getElementById('tab-stock'),
         document.getElementById('tab-purchases'),
-        document.getElementById('tab-clients')
+        document.getElementById('tab-clients'),
+        document.getElementById('tab-blocks')
       ];
 
       mainElements.forEach(el => {
