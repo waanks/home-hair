@@ -217,12 +217,23 @@
         <button class="btn-reject" onclick="switchTab('stock')">Ver Estoque</button>
       </div>
 
-      <!-- FILTROS -->
+      <!-- FILTROS AVANÇADOS -->
       <div class="filters-bar">
-        <input type="text" id="filter-search" placeholder="Buscar por cliente, serviço ou produto..." oninput="renderAll()">
+        <input type="text" id="filter-search" placeholder="Buscar por texto livre (cliente, serviço ou produto)..." oninput="renderAll()">
+        <input type="date" id="filter-date" title="Filtrar por data específica" onchange="renderAll()">
+        <input type="time" id="filter-time" title="Filtrar por horário" onchange="renderAll()">
+        <select id="filter-client" onchange="renderAll()">
+          <option value="ALL">Todas as clientes</option>
+        </select>
+        <select id="filter-service" onchange="renderAll()">
+          <option value="ALL">Todos os serviços</option>
+        </select>
         <select id="filter-month" onchange="renderAll()">
           <option value="ALL">Todos os meses</option>
         </select>
+        <button class="btn-edit" type="button" onclick="clearFilters()">
+          <i class="fas fa-eraser"></i> Limpar
+        </button>
       </div>
 
       <!-- CARDS DE RESUMO -->
@@ -533,19 +544,66 @@
     }
 
     function populateMonthFilter() {
-      const select = document.getElementById('filter-month');
-      const currentVal = select.value;
+      const monthSelect = document.getElementById('filter-month');
+      const clientSelect = document.getElementById('filter-client');
+      const serviceSelect = document.getElementById('filter-service');
+
+      const curMonth = monthSelect.value;
+      const curClient = clientSelect.value;
+      const curService = serviceSelect.value;
+
       const months = new Set();
-      [...allRecords, ...allPurchases].forEach(r => {
+      const clients = new Set();
+      const services = new Set();
+
+      allRecords.forEach(r => {
         const p = (r.date || '').split('/');
         if (p.length === 3) months.add(`${p[1]}/${p[2]}`);
+        if (r.client && r.client.trim()) clients.add(r.client.trim());
+        [r.servicesOriginal, r.servicesFinal].forEach(sStr => {
+          if (!sStr) return;
+          sStr.split(/[,+]/).forEach(item => {
+            const clean = item.trim();
+            if (clean) services.add(clean);
+          });
+        });
       });
-      select.innerHTML = '<option value="ALL">Todos os meses</option>';
+
+      allPurchases.forEach(pu => {
+        const p = (pu.date || '').split('/');
+        if (p.length === 3) months.add(`${p[1]}/${p[2]}`);
+      });
+
+      monthSelect.innerHTML = '<option value="ALL">Todos os meses</option>';
       Array.from(months).forEach(m => {
         const opt = document.createElement('option');
-        opt.value = m; opt.textContent = `Mês ${m}`; select.appendChild(opt);
+        opt.value = m; opt.textContent = `Mês ${m}`; monthSelect.appendChild(opt);
       });
-      if (Array.from(months).includes(currentVal)) select.value = currentVal;
+      if (Array.from(months).includes(curMonth)) monthSelect.value = curMonth;
+
+      clientSelect.innerHTML = '<option value="ALL">Todas as clientes</option>';
+      Array.from(clients).sort((a, b) => a.localeCompare(b)).forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c; clientSelect.appendChild(opt);
+      });
+      if (Array.from(clients).includes(curClient)) clientSelect.value = curClient;
+
+      serviceSelect.innerHTML = '<option value="ALL">Todos os serviços</option>';
+      Array.from(services).sort((a, b) => a.localeCompare(b)).forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s; opt.textContent = s; serviceSelect.appendChild(opt);
+      });
+      if (Array.from(services).includes(curService)) serviceSelect.value = curService;
+    }
+
+    function clearFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-date').value = '';
+      document.getElementById('filter-time').value = '';
+      document.getElementById('filter-client').value = 'ALL';
+      document.getElementById('filter-service').value = 'ALL';
+      document.getElementById('filter-month').value = 'ALL';
+      renderAll();
     }
 
     function formatBRL(val) {
@@ -554,24 +612,48 @@
 
     function renderAll() {
       const search = document.getElementById('filter-search').value.toLowerCase();
+      const dateInput = document.getElementById('filter-date').value; // formato AAAA-MM-DD
+      const timeInput = document.getElementById('filter-time').value; // formato HH:MM
+      const clientFilter = document.getElementById('filter-client').value;
+      const serviceFilter = document.getElementById('filter-service').value;
       const monthFilter = document.getElementById('filter-month').value;
 
+      // Converte data do input (AAAA-MM-DD) para o padrão da planilha (DD/MM/AAAA)
+      let targetDateBR = '';
+      if (dateInput) {
+        const [yy, mm, dd] = dateInput.split('-');
+        targetDateBR = `${dd}/${mm}/${yy}`;
+      }
+
       const filtered = allRecords.filter(r => {
-        const matchSearch = r.client.toLowerCase().includes(search) ||
-                            r.servicesOriginal.toLowerCase().includes(search) ||
-                            r.servicesFinal.toLowerCase().includes(search);
-        const p = r.date.split('/');
+        const matchSearch = !search ||
+          r.client.toLowerCase().includes(search) ||
+          r.servicesOriginal.toLowerCase().includes(search) ||
+          r.servicesFinal.toLowerCase().includes(search);
+
+        const matchDate = !targetDateBR || r.date === targetDateBR;
+        const matchTime = !timeInput || (r.time && r.time.startsWith(timeInput));
+        const matchClient = clientFilter === 'ALL' || r.client.trim() === clientFilter;
+        const matchService = serviceFilter === 'ALL' ||
+          r.servicesOriginal.toLowerCase().includes(serviceFilter.toLowerCase()) ||
+          r.servicesFinal.toLowerCase().includes(serviceFilter.toLowerCase());
+
+        const p = (r.date || '').split('/');
         const matchMonth = monthFilter === 'ALL' || (p.length === 3 && `${p[1]}/${p[2]}` === monthFilter);
-        return matchSearch && matchMonth;
+
+        return matchSearch && matchDate && matchTime && matchClient && matchService && matchMonth;
       });
 
       const filteredPurchases = allPurchases.filter(pu => {
-        const matchSearch = pu.product.toLowerCase().includes(search) || (pu.supplier || '').toLowerCase().includes(search);
+        const matchSearch = !search ||
+          pu.product.toLowerCase().includes(search) ||
+          (pu.supplier || '').toLowerCase().includes(search);
+        const matchDate = !targetDateBR || pu.date === targetDateBR;
         const p = (pu.date || '').split('/');
         const matchMonth = monthFilter === 'ALL' || (p.length === 3 && `${p[1]}/${p[2]}` === monthFilter);
-        return matchSearch && matchMonth;
+        return matchSearch && matchDate && matchMonth;
       });
-
+      
       const pendingList = filtered.filter(r => r.status === 'Confirmado');
       const concludedList = filtered.filter(r => r.status === 'Concluído');
 
